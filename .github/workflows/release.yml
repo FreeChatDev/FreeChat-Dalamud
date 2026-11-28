@@ -112,11 +112,12 @@ jobs:
       - name: Verify manifest
         shell: pwsh
         run: |
-          $manifestPath = 'src/FreeChat.Dalamud/bin/x64/Release/FreeChat.Dalamud.json'
-          if (-not (Test-Path $manifestPath)) {
-            throw "Manifest not found at $manifestPath"
+          $manifestFile = Get-ChildItem -Path 'src/FreeChat.Dalamud/bin' -Recurse -Filter 'FreeChat.Dalamud.json' |
+            Select-Object -First 1
+          if (-not $manifestFile) {
+            throw "Manifest not found under src/FreeChat.Dalamud/bin"
           }
-          $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
+          $manifest = Get-Content $manifestFile.FullName -Raw | ConvertFrom-Json
           if ($manifest.InternalName -ne 'FreeChat.Dalamud') {
             throw "Unexpected InternalName: $($manifest.InternalName)"
           }
@@ -130,13 +131,19 @@ jobs:
       - name: Stage release assets
         shell: pwsh
         run: |
-          $out = 'src/FreeChat.Dalamud/bin/x64/Release/FreeChat.Dalamud'
-          if (-not (Test-Path "$out/latest.zip")) {
-            throw "Packaged plugin not found at $out/latest.zip"
+          $zipFile = Get-ChildItem -Path 'src/FreeChat.Dalamud/bin' -Recurse -Filter 'latest.zip' |
+            Select-Object -First 1
+          if (-not $zipFile) {
+            throw "Packaged plugin not found under src/FreeChat.Dalamud/bin"
+          }
+          $manifestFile = Get-ChildItem -Path 'src/FreeChat.Dalamud/bin' -Recurse -Filter 'FreeChat.Dalamud.json' |
+            Select-Object -First 1
+          if (-not $manifestFile) {
+            throw "Manifest not found under src/FreeChat.Dalamud/bin"
           }
           New-Item -ItemType Directory dist -Force | Out-Null
-          Copy-Item "$out/latest.zip" "dist/FreeChat-${{ steps.version.outputs.tag }}.zip"
-          Copy-Item 'src/FreeChat.Dalamud/bin/x64/Release/FreeChat.Dalamud.json' 'dist/FreeChat.Dalamud.json'
+          Copy-Item $zipFile.FullName "dist/FreeChat-${{ steps.version.outputs.tag }}.zip"
+          Copy-Item $manifestFile.FullName 'dist/FreeChat.Dalamud.json'
 
       - name: Upload release assets
         uses: actions/upload-artifact@v4
