@@ -5,3 +5,5 @@ bin/
 .opencode/
 .vscode/
 spikes/
+__pycache__/
+*.pyc

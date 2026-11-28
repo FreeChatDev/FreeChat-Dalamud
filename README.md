@@ -52,6 +52,44 @@ Load it as a Dalamud dev plugin:
 3. `/xlplugins` → Dev Tools → Installed Dev Plugins → enable **FreeChat**
 4. Run `/freechat` to open the server window.
 
+## Install from the plugin repository
+
+Add this URL in `/xlsettings` → Experimental → Custom Plugin Repositories:
+
+```
+https://raw.githubusercontent.com/dev4lograthmic/FreeChat-Dalamud/plugin-repo/repo.json
+```
+
+Then install **FreeChat** from `/xlplugins`. Stable releases are tagged from
+`master`; pre-releases are tagged from `dev` and appear on the testing channel.
+Before the first stable release the plugin is testing-exclusive, so enable
+testing for **FreeChat** in `/xlplugins`.
+
+## Release process
+
+- Pre-release: tag `vX.Y.Z-pre.N` (or `-rc.N`) on `dev` and push the tag.
+- Stable: merge `dev` into `master`, tag `vX.Y.Z`, and push the tag.
+- The first release may be a pre-release. It is published as testing-exclusive
+  until the first stable release; pre-releases never touch `master`.
+- Plugin versions are four-part. A stable release that follows pre-releases gets
+  a higher fourth component (for example `v0.2.0` after `v0.2.0-pre.2` builds
+  `0.2.0.3`) so testing users can upgrade to it.
+- The tag is the source of truth; the csproj `<Version>` is only the local
+  development default.
+
+A pre-release does not need `master` at all:
+
+```bash
+git checkout dev
+git tag -a v0.1.0-pre.1 -m "v0.1.0-pre.1"
+git push origin v0.1.0-pre.1
+```
+
+The `release` workflow runs the tests, builds `FreeChat-<tag>.zip`, creates the
+GitHub Release, and updates `repo.json` on the `plugin-repo` branch. Allow
+GitHub Actions to push to `plugin-repo` (or grant the workflow a token with
+write access) if branch protection is enabled.
+
 ## Build the CLI
 
 ```powershell
@@ -148,6 +186,40 @@ src\FreeChat.Dalamud\bin\Debug\FreeChat.Dalamud.dll
 2. 添加上面的 DLL 路径
 3. `/xlplugins` → Dev Tools → Installed Dev Plugins → 启用 **FreeChat**
 4. 运行 `/freechat` 打开服务端窗口
+
+## 从插件仓库安装
+
+在 `/xlsettings` → Experimental → Custom Plugin Repositories 添加：
+
+```
+https://raw.githubusercontent.com/dev4lograthmic/FreeChat-Dalamud/plugin-repo/repo.json
+```
+
+然后在 `/xlplugins` 安装 **FreeChat**。正式版从 `master` 打 tag；预发布从
+`dev` 打 tag，并出现在 testing 通道。首次正式版之前插件是 testing-exclusive，
+需要在 `/xlplugins` 中为 **FreeChat** 启用 testing。
+
+## 发布流程
+
+- 预发布：在 `dev` 上打 `vX.Y.Z-pre.N`（或 `-rc.N`）tag 并推送。
+- 正式版：先把 `dev` 合并到 `master`，再打 `vX.Y.Z` tag 并推送。
+- 首个版本可以是预发布。它会在首次正式版之前以 testing-exclusive 形式发布；
+  预发布流程不会改动 `master` 分支。
+- 插件版本为四段式。预发布之后的正式版会使用更高的第四段（例如
+  `v0.2.0-pre.2` 之后的 `v0.2.0` 构建为 `0.2.0.3`），以便 testing 用户升级。
+- tag 是版本号的唯一来源；csproj 里的 `<Version>` 只是本地开发默认值。
+
+预发布完全不需要 `master`：
+
+```bash
+git checkout dev
+git tag -a v0.1.0-pre.1 -m "v0.1.0-pre.1"
+git push origin v0.1.0-pre.1
+```
+
+`release` workflow 会运行测试、构建 `FreeChat-<tag>.zip`、创建 GitHub Release，
+并更新 `plugin-repo` 分支上的 `repo.json`。如果启用了分支保护，需要允许
+GitHub Actions 推送到 `plugin-repo` 分支。
 
 ## 构建 CLI
 
