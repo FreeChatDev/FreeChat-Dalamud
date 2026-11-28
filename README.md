@@ -57,7 +57,7 @@ Load it as a Dalamud dev plugin:
 Add this URL in `/xlsettings` → Experimental → Custom Plugin Repositories:
 
 ```
-https://raw.githubusercontent.com/dev4lograthmic/FreeChat-Dalamud/plugin-repo/repo.json
+https://raw.githubusercontent.com/FreeChatDev/FreeChat-Dalamud/plugin-repo/repo.json
 ```
 
 Then install **FreeChat** from `/xlplugins`. Stable releases are tagged from
@@ -192,7 +192,7 @@ src\FreeChat.Dalamud\bin\Debug\FreeChat.Dalamud.dll
 在 `/xlsettings` → Experimental → Custom Plugin Repositories 添加：
 
 ```
-https://raw.githubusercontent.com/dev4lograthmic/FreeChat-Dalamud/plugin-repo/repo.json
+https://raw.githubusercontent.com/FreeChatDev/FreeChat-Dalamud/plugin-repo/repo.json
 ```
 
 然后在 `/xlplugins` 安装 **FreeChat**。正式版从 `master` 打 tag；预发布从

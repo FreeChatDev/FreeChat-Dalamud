@@ -4,7 +4,7 @@
   "InternalName": "FreeChat.Dalamud",
   "Punchline": "Receive and send FFXIV chat from your own clients.",
   "Description": "Game-side WebSocket server for the FreeChat protocol. Pair a trusted client, receive chat events, and send commands or messages.",
-  "RepoUrl": "https://github.com/dev4lograthmic/FreeChat-Dalamud",
+  "RepoUrl": "https://github.com/FreeChatDev/FreeChat-Dalamud",
   "ApplicableVersion": "any",
   "DalamudApiLevel": 15,
   "Tags": [
